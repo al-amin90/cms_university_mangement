@@ -10,6 +10,7 @@ import courseRouter from '../modules/Course/course.route'
 import { semesterRegistrationRouter } from '../modules/semesterRegistration/semesterRegistration.route'
 import { offeredCourseRouter } from '../modules/OfferedCourse/OfferedCourse.route'
 import { authRouter } from '../modules/Auth/auth.route'
+import { EnrolledCourseRoutes } from '../modules/EnrolledCourse/enrolledCourse.route'
 
 const router = Router()
 
@@ -57,6 +58,10 @@ const moduleRouters = [
   {
     path: '/auth',
     route: authRouter,
+  },
+  {
+    path: '/enrolled-courses',
+    route: EnrolledCourseRoutes,
   },
 ]
 
