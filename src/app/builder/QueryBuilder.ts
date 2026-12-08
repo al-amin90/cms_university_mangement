@@ -42,13 +42,6 @@ class QueryBuilder<T> {
     return this
   }
 
-  //   sort() {
-  //   const sort = this?.query?.sort || '-createdAt'
-
-  //   this.modelQuery = this.modelQuery.sort(sort as string)
-  //   return this
-  // }
-
   paginate() {
     const limit = Number(this?.query?.limit) || 1
     const page = Number(this?.query?.page) || 1
@@ -64,6 +57,21 @@ class QueryBuilder<T> {
 
     this.modelQuery = this.modelQuery.select(selects)
     return this
+  }
+  async countTotal() {
+    const totalQueries = this.modelQuery.getFilter()
+    console.log('totalQueries', totalQueries)
+    const total = await this.modelQuery.countDocuments(totalQueries)
+    const limit = Number(this?.query?.limit) || 1
+    const page = Number(this?.query?.page) || 1
+    const totalPage = Math.ceil(total / limit)
+
+    return {
+      total,
+      page,
+      limit,
+      totalPage,
+    }
   }
 }
 

@@ -166,6 +166,7 @@ const createEnrolledCourseIntoDB = async (
     throw new Error(err)
   }
 }
+
 const updateEnrolledCourseMarksIntoDB = async (
   facultyId: string,
   payload: Partial<TEnrolledCourse>,
@@ -214,6 +215,12 @@ const updateEnrolledCourseMarksIntoDB = async (
     ...courseMarks,
   }
 
+  if (courseMarks && Object.keys(courseMarks).length) {
+    for (const [key, value] of Object.entries(courseMarks)) {
+      modifiedData[`courseMarks.${key}`] = value
+    }
+  }
+
   if (courseMarks?.finalTerm) {
     const { classTest1, classTest2, midTerm, finalTerm } =
       isCourseBelongToFaculty.courseMarks
@@ -229,12 +236,6 @@ const updateEnrolledCourseMarksIntoDB = async (
     modifiedData.grade = result.grade
     modifiedData.gradePoints = result.gradePoints
     modifiedData.isCompleted = true
-  }
-
-  if (courseMarks && Object.keys(courseMarks).length) {
-    for (const [key, value] of Object.entries(courseMarks)) {
-      modifiedData[`courseMarks.${key}`] = value
-    }
   }
 
   const result = await EnrolledCourse.findByIdAndUpdate(
