@@ -90,6 +90,21 @@ const createEnrolledCourseIntoDB = async (
         totalEnrolledCredits: 1,
       },
     },
+
+    // {
+    //     $group: {
+    //         _id: null,
+    //         totalEnrolledCredits: {
+    //             $sum: '$enrolledCourseData.credits'
+    //         }
+    //     }
+    // },
+    // {
+    //     $project: {
+    //         _id: 0,
+    //         totalEnrolledCredits:1
+    //     }
+    // }
   ])
 
   //  total enrolled credits + new enrolled course credit > maxCredit
