@@ -133,9 +133,13 @@ const createEnrolledCourseIntoDB = async (
     }
 
     const maxCapacity = isOfferedCourseExists.maxCapacity
-    await OfferedCourseModel.findByIdAndUpdate(offeredCourse, {
-      maxCapacity: maxCapacity - 1,
-    })
+    await OfferedCourseModel.findByIdAndUpdate(
+      offeredCourse,
+      {
+        maxCapacity: maxCapacity - 1,
+      },
+      { session },
+    )
 
     await session.commitTransaction()
     await session.endSession()
